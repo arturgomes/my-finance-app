@@ -1,0 +1,21 @@
+export const ROUTES = {
+  HOME: '/',
+  AUTH: {
+    LOGIN: '/login',
+    REGISTER: '/register',
+    LOCKED: '/locked',
+  },
+  DASHBOARD: '/dashboard',
+  TRANSACTIONS: '/transactions',
+  CONTAS: '/contas',
+  CARTOES: '/cartoes',
+  CATEGORIAS: '/categorias',
+  EMPRESTIMOS: '/emprestimos',
+  PLANNING: '/planejamento',
+  INVESTMENTS: '/investimentos',
+  BOLETOS: '/boletos',
+  IMPORT: '/import',
+  IMPORT_HISTORY: '/import/history',
+  SETTINGS: '/settings',
+  UPGRADE: '/upgrade',
+} as const;

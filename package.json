@@ -1,0 +1,46 @@
+{
+  "name": "my-billings",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "prepare": "husky || true",
+    "dev:web": "npm run dev --workspace=packages/web",
+    "dev:api": "npm run dev --workspace=packages/api",
+    "dev": "npm run dev:web & npm run dev:api",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "seed": "npm run seed --workspace=packages/api",
+    "storybook": "npm run storybook --workspace=packages/ui",
+    "test": "npm run test --workspace=packages/api",
+    "test:api": "npm run test --workspace=packages/api"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.5",
+    "@storybook/addon-a11y": "^8.6.14",
+    "@storybook/addon-essentials": "^8.6.14",
+    "@storybook/addon-interactions": "^8.6.14",
+    "@storybook/addon-links": "^8.6.14",
+    "@storybook/blocks": "^8.6.14",
+    "@storybook/react": "^8.6.14",
+    "@storybook/react-vite": "^8.6.14",
+    "@storybook/test": "^8.6.14",
+    "@types/node": "^24.6.0",
+    "fast-check": "^4.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "storybook": "^8.6.14",
+    "typescript": "~5.9.3"
+  },
+  "lint-staged": {
+    "packages/**/*.{ts,tsx,js,jsx}": [
+      "biome check --apply --files-ignore-unknown=true --no-errors-on-unmatched"
+    ]
+  }
+}
